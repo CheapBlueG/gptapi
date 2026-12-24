@@ -47,7 +47,6 @@ with chat_tab:
                     model=CHAT_MODEL,
                     input=message,
                     previous_response_id=st.session_state.get("last_id"),
-                    tools=[{"type": "image_generation", "model": IMAGE_MODEL}],
                 )
             images = [
                 base64.b64decode(out.result)
