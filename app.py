@@ -73,7 +73,7 @@ with image_tab:
     if make and prompt.strip():
         try:
             with st.spinner("Drawing..."):
-                result = client.images.generate(model=IMAGE_MODEL, prompt=prompt)
+                result = OpenAI(api_key=st.secrets["IMAGE_API_KEY"]).images.generate(model=IMAGE_MODEL, prompt=prompt)
             st.session_state.image = base64.b64decode(result.data[0].b64_json)
         except Exception as e:
             st.error(f"Request failed: {e}")
