@@ -67,7 +67,7 @@ with chat_tab:
                     st.download_button("Download", image, "picture.png", "image/png", key=f"dl{i}_{j}")
 
 with image_tab:
-    with st.form("image"):
+    with st.form("image_form"):
         prompt = st.text_area("Describe the image")
         make = st.form_submit_button("Create image")
     if make and prompt.strip():
