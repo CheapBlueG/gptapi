@@ -68,12 +68,22 @@ with chat_tab:
 
 with image_tab:
     with st.form("image_form"):
-        prompt = st.text_area("Describe the image")
-        make = st.form_submit_button("Create image")
+        upload = st.file_uploader("Picture to edit (optional)", type=["png", "jpg", "jpeg", "webp"])
+        prompt = st.text_area("Describe the image, or the change you want")
+        make = st.form_submit_button("Go")
     if make and prompt.strip():
         try:
             with st.spinner("Drawing..."):
-                result = OpenAI(api_key=st.secrets["IMAGE_API_KEY"]).images.generate(model=IMAGE_MODEL, prompt=prompt)
+                key = st.secrets.get("IMAGE_API_KEY", st.secrets["OPENAI_API_KEY"])
+                images = OpenAI(api_key=key).images
+                if upload:
+                    result = images.edit(
+                        model=IMAGE_MODEL,
+                        image=(upload.name, upload.getvalue(), upload.type),
+                        prompt=prompt,
+                    )
+                else:
+                    result = images.generate(model=IMAGE_MODEL, prompt=prompt)
             st.session_state.image = base64.b64decode(result.data[0].b64_json)
         except Exception as e:
             st.error(f"Request failed: {e}")
