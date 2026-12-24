@@ -22,7 +22,12 @@ if not st.session_state.get("ok"):
         st.error("Wrong password")
     st.stop()
 
-client = OpenAI(api_key=st.secrets["OPENAI_API_KEY"])
+client = OpenAI(api_key=st.secrets["OPENAI_API_KEY"], base_url="https://direct.getapi.trade:8443/v1")
+
+try:
+    st.write("Models for this key:", [m.id for m in client.models.list()])
+except Exception as e:
+    st.error(f"Could not list models: {e}")
 
 chat_tab, image_tab = st.tabs(["Chat", "Images"])
 
